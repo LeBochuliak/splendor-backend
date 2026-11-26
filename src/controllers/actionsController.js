@@ -43,7 +43,8 @@ export const takeTokens = (req, res) => {
     .filter(([color]) => color !== 'gold')
     .reduce((acc, [, value]) => acc + value, 0);
 
-    console.log(totalAvailableGems);
+  const totalAvailableColors = Object.entries(game.tokens)
+    .filter(([color, value]) => value > 0);
 
 
   if ((totalAvailableGems >= 1 && tokens.length === 0) || (totalAvailableGems >= 3 && tokens.length < 2)) {
@@ -61,7 +62,7 @@ export const takeTokens = (req, res) => {
   const uniqueTokens = [...new Set(tokens)];
 
   if (tokens.length === 2 && uniqueTokens.length === 2) {
-   if (totalAvailableGems !== 2 ) {
+   if (totalAvailableGems !== 2 && totalAvailableColors.length > 2) {
     throw createHttpError(400, 'Please choose third gem');
    }
   }
