@@ -44,6 +44,7 @@ export const takeTokens = (req, res) => {
     .reduce((acc, [, value]) => acc + value, 0);
 
   const totalAvailableColors = Object.entries(game.tokens)
+    .filter(([color]) => color !== 'gold')
     .filter(([color, value]) => value > 0);
 
 
