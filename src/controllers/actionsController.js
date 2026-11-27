@@ -48,7 +48,7 @@ export const takeTokens = (req, res) => {
     .filter(([color, value]) => value > 0);
 
 
-  if ((totalAvailableGems >= 1 && tokens.length === 0) || (totalAvailableGems >= 3 && tokens.length < 2)) {
+  if ((totalAvailableGems >= 1 && tokens.length === 0) || (totalAvailableGems >= 3 && totalAvailableColors.length >= 2 && tokens.length < 2) || (totalAvailableColors.length === 1 && tokens.length === 0)) {
     throw createHttpError(400, 'Please choose gems');
   }
   for (const token of tokens) {
@@ -77,7 +77,7 @@ export const takeTokens = (req, res) => {
   if (tokens.length === 3 && uniqueTokens.length === 2) {
    throw createHttpError(400, 'Please choose three different gems');
   }
-   if (tokens.length === 1 && totalAvailableGems !== 1) {
+   if (tokens.length === 1 && totalAvailableGems !== 1 && totalAvailableColors.length !== 1) {
     throw createHttpError(400, 'Please choose gems');
   }
 
